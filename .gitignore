@@ -1,0 +1,24 @@
+# Node
+node_modules/
+client/dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Env & secrets
+.env
+*.local
+
+# Model weights / data (live on the VM, never in git)
+checkpoints/
+models/
+data/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS
+Thumbs.db
+.DS_Store

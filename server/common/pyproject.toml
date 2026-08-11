@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sam3d-common"
+version = "0.1.0"
+description = "Shared infrastructure (config, auth, jobs, storage, schemas) for the SAM 3D API services"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2",
+    "pydantic-settings>=2",
+    "numpy",
+    "pillow",
+    "google-cloud-storage",
+    "google-auth",
+    "fastapi",
+]
+
+[tool.setuptools.packages.find]
+include = ["sam3d_common*"]

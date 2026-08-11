@@ -1,0 +1,65 @@
+name: sam3d
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - /var/sam3d/data:/data:ro
+
+  objects:
+    build:
+      context: .
+      dockerfile: objects/Dockerfile
+    image: sam3d-objects
+    restart: unless-stopped
+    profiles: ["full", "objects"]
+    env_file: .env
+    expose:
+      - "8001"
+    volumes:
+      - /var/sam3d/data:/data
+      - /var/sam3d/models:/models:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8001/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  body:
+    build:
+      context: .
+      dockerfile: body/Dockerfile
+    image: sam3d-body
+    restart: unless-stopped
+    profiles: ["full", "body"]
+    env_file: .env
+    expose:
+      - "8002"
+    volumes:
+      - /var/sam3d/data:/data
+      - /var/sam3d/models:/models:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8002/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
